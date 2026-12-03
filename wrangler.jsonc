@@ -11,8 +11,8 @@
     // Worker runs first so it can redirect the apex and handle /api/lead.
     "run_worker_first": true
   },
-  // Filled in by the deploy workflow (it creates "neivio-leads" if missing).
-  "kv_namespaces": [{ "binding": "LEADS", "id": "LEADS_KV_ID" }],
+  // KV namespace "neivio-leads" (account ocharles).
+  "kv_namespaces": [{ "binding": "LEADS", "id": "421346b31ba54fb79fed1d9980eb4b29" }],
   "routes": [
     { "pattern": "www.neivio.com", "custom_domain": true },
     { "pattern": "neivio.com", "custom_domain": true }

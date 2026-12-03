@@ -12,14 +12,9 @@ Marketing site for Neivio: cost-save integrated facility management for Singapor
 
 ## Deploy
 
-Every push to `main` deploys via `.github/workflows/deploy.yml`. One-time setup:
-
-1. Repo **Settings → Secrets and variables → Actions**, add:
-   - `CLOUDFLARE_API_TOKEN`: token with **Workers Scripts: Edit**, **Workers KV Storage: Edit** (account) and
-     **Workers Routes: Edit**, **DNS: Edit**, **Zone: Read** on the `neivio.com` zone.
-   - `CLOUDFLARE_ACCOUNT_ID`: the account that holds the `neivio.com` zone.
-2. Make sure `www.neivio.com` and `neivio.com` have no existing DNS records (custom domains won't overwrite them).
-3. Actions tab → **Deploy www.neivio.com** → Run workflow.
+Cloudflare Workers Builds is connected to this repo (Worker `neivio-www`, account ocharles).
+Every push to `main` builds and deploys automatically (`npx wrangler deploy`). Build logs:
+Cloudflare dashboard → Workers & Pages → neivio-www → Deployments.
 
 ## Leads
 
