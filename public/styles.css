@@ -78,7 +78,8 @@ p { margin: 0 0 1em; }
 .hero { background: radial-gradient(1200px 600px at 85% -10%, #DCEAFB 0%, transparent 60%), linear-gradient(#fff, var(--bg-alt)); padding: 72px 0 88px; overflow: hidden; }
 .hero-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
 .hero h1 { color: var(--navy); }
-.hero h1 span { color: var(--bright); }
+.hero h1 .hl { color: var(--bright); }
+.h1-eyebrow { display: block; font-size: .78rem; letter-spacing: .12em; line-height: 1.4; margin-bottom: 1.1em; }
 .lede { font-size: 1.2rem; color: var(--muted); max-width: 52ch; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 24px; }
 .hero-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }

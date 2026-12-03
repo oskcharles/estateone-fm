@@ -22,7 +22,7 @@ export default {
     }
 
     const res = await env.ASSETS.fetch(req);
-    return withHeaders(res);
+    return withHeaders(res, url.pathname);
   },
 };
 
@@ -60,8 +60,11 @@ function json(data, status = 200) {
   });
 }
 
-function withHeaders(res) {
+function withHeaders(res, pathname) {
   const r = new Response(res.body, res);
+  if (r.ok && /\.(css|js|png|svg|webmanifest|ico|woff2)$/.test(pathname)) {
+    r.headers.set("cache-control", "public, max-age=86400, stale-while-revalidate=604800");
+  }
   r.headers.set("x-content-type-options", "nosniff");
   r.headers.set("referrer-policy", "strict-origin-when-cross-origin");
   r.headers.set("x-frame-options", "DENY");
