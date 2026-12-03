@@ -1,0 +1,55 @@
+name: Deploy www.neivio.com
+# Deploys the marketing site Worker on every push to main (or by hand from the Actions tab).
+# Needs repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: { group: deploy-www, cancel-in-progress: false }
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN is not set on this repo. Skipping deploy. See README."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.secrets.outputs.ok == 'true'
+        run: npm ci
+
+      - name: Find or create the leads KV namespace
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          api() { curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" "$@"; }
+          base="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces"
+          id=$(api "$base?per_page=100" | jq -r '.result[] | select(.title=="neivio-leads") | .id' | head -1)
+          if [ -z "$id" ]; then
+            id=$(api -X POST "$base" -d '{"title":"neivio-leads"}' | jq -r '.result.id')
+            echo "::notice::Created KV namespace neivio-leads"
+          fi
+          [ -n "$id" ] && [ "$id" != "null" ] || { echo "::error::Could not get KV namespace id"; exit 1; }
+          sed -i "s/LEADS_KV_ID/$id/" wrangler.jsonc
+
+      - name: Deploy
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          npx wrangler deploy > /tmp/w.log 2>&1 || {
+            cat /tmp/w.log
+            echo "::error title=wrangler deploy::$(grep -v '^\s*$' /tmp/w.log | tail -15 | tr '\n' ' ' | cut -c1-900)"; exit 1; }
+          cat /tmp/w.log

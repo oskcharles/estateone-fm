@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "neivio-www",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    // Worker runs first so it can redirect the apex and handle /api/lead.
+    "run_worker_first": true
+  },
+  // Filled in by the deploy workflow (it creates "neivio-leads" if missing).
+  "kv_namespaces": [{ "binding": "LEADS", "id": "LEADS_KV_ID" }],
+  "routes": [
+    { "pattern": "www.neivio.com", "custom_domain": true },
+    { "pattern": "neivio.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
