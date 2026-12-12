@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a free trial of Neivio | For managing agents and MCSTs</title>
+<meta name="description" content="Managing agents and self-managed MCSTs: start a free Neivio trial for your condo. One place for jobs, approvals, notices and staff. No card needed.">
+<link rel="canonical" href="https://www.neivio.com/get-started">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neivio">
+<meta property="og:title" content="Get Neivio for your condo">
+<meta property="og:description" content="For managing agents and MCSTs. Free trial, no card needed.">
+<meta property="og:url" content="https://www.neivio.com/get-started">
+<meta property="og:image" content="https://www.neivio.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2A55">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Neivio home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 23V9h3.2l7.6 9.4V9H23v14h-3.2L12.2 13.6V23z" fill="#fff"/></svg>
+      <span>Neivio</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="/#model">The model</a>
+      <a href="/#services">Services</a>
+      <a href="/#approach">How it works</a>
+      <a href="/#platform">Platform</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="signin" href="/get-started">Free trial</a>
+      <a class="signin" href="https://neivio.app">Sign in</a>
+      <a class="btn btn-sm" href="/#contact">Free cost review</a>
+    </div>
+    <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="/#model">The model</a>
+    <a href="/#services">Services</a>
+    <a href="/#approach">How it works</a>
+    <a href="/#platform">Platform</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/get-started">Free trial</a>
+    <a href="https://neivio.app">Sign in</a>
+    <a class="btn" href="/#contact">Free cost review</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="gs"><div class="wrap gs-in">
+  <div class="gs-pitch">
+    <p class="eyebrow">For managing agents and MCSTs</p>
+    <h1>Get Neivio for your condo</h1>
+    <p class="lede">One place for jobs, approvals, notices and staff. Free for <span data-days>30</span> days, no card needed.</p>
+    <ol class="gs-steps">
+      <li><b>Confirm your email</b><span>With Google, or a code we email you.</span></li>
+      <li><b>Tell us about your organisation and first condo</b><span>Managing agent company or MCST, condo name, number of units.</span></li>
+      <li><b>We check it and switch it on</b><span>Usually within one working day. Then you sign in at neivio.app and add your team and residents.</span></li>
+    </ol>
+    <p class="gs-res">Live in a Neivio condo? This page isn't for you: use the resident app at <a href="https://neivio.app">neivio.app</a>.</p>
+  </div>
+
+  <div class="form gs-card" id="gs" aria-live="polite">
+    <p class="gs-loading">Loading…</p>
+
+    <div data-step="signin" hidden>
+      <h2 class="gs-h">Start your free trial</h2>
+      <div class="gs-providers"></div>
+      <div class="gs-or"><span>or</span></div>
+      <form id="gs-email">
+        <label>Work email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com.sg"></label>
+        <button class="btn btn-full" type="submit">Continue with email</button>
+      </form>
+      <p class="gs-note">Already using Neivio? <a href="https://neivio.app">Sign in at neivio.app</a>.</p>
+    </div>
+
+    <form data-step="details" id="gs-form" hidden novalidate>
+      <h2 class="gs-h">About you and your condo</h2>
+      <p class="gs-note">Signed in as <b data-email></b>. This email becomes the account's first admin. <button type="button" class="gs-link" data-signout>Use another email</button></p>
+      <fieldset><legend>You</legend>
+        <label>Full name<input name="full_name" required minlength="2" maxlength="120" autocomplete="name"></label>
+        <div class="row">
+          <label>Mobile<input name="mobile" required inputmode="tel" placeholder="9123 4567" autocomplete="tel"></label>
+          <label>Your role<select name="job_role" required><option value="">Choose…</option>
+            <option value="condo_manager">Condo manager</option><option value="ma_staff">Managing agent staff</option>
+            <option value="council">MCST council member</option><option value="other">Other</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Organisation</legend>
+        <label class="check"><input type="checkbox" name="self_managed"> We're a self-managed MCST (no managing agent)</label>
+        <label><span data-company-label>Managing agent company</span><input name="company" maxlength="120" autocomplete="organization" placeholder="e.g. ABC Property Management Pte Ltd"></label>
+        <label><span>UEN <small>(optional)</small></span><input name="uen" placeholder="e.g. 201912345K"></label>
+      </fieldset>
+      <fieldset><legend>Your first condo</legend>
+        <label>Condo name<input name="condo_name" required minlength="2" maxlength="120"></label>
+        <div class="row">
+          <label><span>MCST number <small>(optional)</small></span><input name="mcst_no" maxlength="40" placeholder="MCST 1234"></label>
+          <label><span>Postal code <small>(optional)</small></span><input name="postal_code" inputmode="numeric" pattern="\d{6}" placeholder="159960"></label>
+        </div>
+        <label>Number of units<select name="unit_band" required><option value="">Choose…</option>
+          <option value="lt100">Under 100 units</option><option value="100-300">100 – 300 units</option>
+          <option value="300-600">300 – 600 units</option><option value="600+">Over 600 units</option></select></label>
+      </fieldset>
+      <label><span>How did you hear about us? <small>(optional)</small></span><input name="heard_from" maxlength="200"></label>
+      <label class="check"><input type="checkbox" name="consent" required> <span>I agree to the Neivio Terms of Use and <a href="/privacy">Privacy Notice</a>. Neivio may contact me about this trial.</span></label>
+      <p class="form-msg" data-msg></p>
+      <button class="btn btn-full" type="submit">Start my free trial</button>
+    </form>
+
+    <div data-step="done" hidden>
+      <h2 class="gs-h" data-done-title>Thanks, we've got it</h2>
+      <p data-done-text></p>
+      <a class="btn btn-full" data-open href="https://neivio.app" hidden>Open Neivio</a>
+      <p class="gs-note" data-support hidden></p>
+    </div>
+    <p class="form-msg" data-err></p>
+  </div>
+</div></section>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 23V9h3.2l7.6 9.4V9H23v14h-3.2L12.2 13.6V23z" fill="#fff"/></svg><span>Neivio</span></a>
+      <p>Integrated facility management for Singapore condominiums.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/#model">The model</a>
+      <a href="/#services">Services</a>
+      <a href="/#approach">How it works</a>
+      <a href="/get-started">Free trial</a>
+      <a href="https://neivio.app">Sign in</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+  <div class="wrap copy">© <span id="yr">2026</span> Neivio. Singapore.</div>
+</footer>
+
+<script src="/main.js" defer></script>
+<script src="/get-started.js" defer></script>
+</body>
+</html>

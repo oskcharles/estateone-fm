@@ -228,3 +228,31 @@ details p { padding: 0 22px 18px; margin: 0; color: var(--muted); }
   .result, .form { padding: 22px; }
   .phone { width: 100%; max-width: 300px; }
 }
+
+/* get started (trial sign-up for managing agents and MCSTs) */
+.gs { background: radial-gradient(1200px 600px at 85% -10%, #DCEAFB 0%, transparent 60%), linear-gradient(#fff, var(--bg-alt)); padding: 56px 0 88px; }
+.gs-in { display: grid; grid-template-columns: 1fr 480px; gap: 56px; align-items: start; }
+.gs h1 { color: var(--navy); }
+.gs-steps { list-style: none; counter-reset: s; padding: 0; margin: 28px 0; display: grid; gap: 16px; }
+.gs-steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; }
+.gs-steps li::before { content: counter(s); grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+.gs-steps b { color: var(--navy); }
+.gs-steps span { color: var(--muted); font-size: .95rem; }
+.gs-res { color: var(--muted); font-size: .95rem; }
+.gs-card { box-shadow: var(--shadow); border: 1px solid var(--line); }
+.gs-card fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
+.gs-card legend { font-weight: 800; color: var(--navy); font-size: .95rem; margin-bottom: 8px; }
+.gs-card small { color: var(--muted); font-weight: 400; }
+.gs-h { font-size: 1.35rem; color: var(--navy); margin: 0; }
+.gs-note { color: var(--muted); font-size: .9rem; margin: 0; }
+.gs-providers { display: grid; gap: 10px; }
+.gs-provider { font: inherit; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; }
+.gs-provider:hover { border-color: var(--bright); }
+.gs-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .8rem; }
+.gs-or::before, .gs-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.gs-link { font: inherit; background: none; border: 0; padding: 0; color: var(--bright); cursor: pointer; text-decoration: underline; }
+[data-step] { display: grid; gap: 14px; }
+[data-step][hidden] { display: none; }
+#gs-email { display: grid; gap: 12px; }
+@media (max-width: 980px) { .gs-in { grid-template-columns: 1fr; gap: 28px; } .gs-pitch .gs-steps { margin: 20px 0; } }
+@media (max-width: 640px) { .gs { padding: 28px 0 56px; } .form .row { grid-template-columns: 1fr; } .gs-card { padding: 20px; } }
